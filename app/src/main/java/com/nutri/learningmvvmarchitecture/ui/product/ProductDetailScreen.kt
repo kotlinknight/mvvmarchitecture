@@ -20,7 +20,8 @@ import coil.compose.AsyncImage
 @Composable
 fun ProductDetailScreen(
     viewModel: ProductDetailViewModel,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    contentPadding: PaddingValues = PaddingValues()
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -49,6 +50,7 @@ fun ProductDetailScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
+                .padding(contentPadding)
         ) {
             when (val state = uiState) {
                 is ProductDetailUiState.Loading -> {
